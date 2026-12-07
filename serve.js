@@ -23,6 +23,13 @@ app.post("/contato",(req,res) => {
 res.send("Mensagem recebida com sucesso!");
 });
 
+app.post("/cadastro",(req,res) => {
+
+})
+
+app.post("/login",(req,res) => {
+
+})
 // Inicia o servidor na porta 3000 Depois disso,o servidor "ouvindo" por novas mensagens
 app.listen(3000, ()=>{
     console.log("Servidor rodando em http://localhost:3000");
