@@ -58,7 +58,7 @@ const formLogin = document.getElementById("formLogin")
 
 if(formLogin){
     //escuta o envio form
-    formLogin.addEventListener("submit", function(event){
+    formLogin.addEventListener("submit", async function(event){
         event.preventDefault(); //Cancela o recarregamento
 
         // Lê o que o usuário digitou
@@ -71,6 +71,32 @@ if(formLogin){
         if(!email || !senha){
             mensagem.textContent = "Preencha e-mail e senha"
             return
+        }
+
+        try{
+            //Envia os dados par a o servidor via POST
+            const resposta = await fetch(`{API_URL}/login`,{
+                method: "POST",
+                headers:{"Content-type":"application/json"},
+                credentials: "include",
+                  //Necessario para os cookir da sessão funcionar
+                body: JSON.stringify({email,senha})
+            })
+
+            //Lê a resposta do servidor como objeto JSON
+            const dados = await resposta.json();
+
+            //exibe a mensagem de sucesso ou erro retornada pela API
+            mensagem.textContent = dados.mensagem || dados.erro
+            
+            // Login OK -> redireciona para página de cursos
+            if(resposta.ok){
+                window.location.heref("../PAGES/cursos.html")
+            }
+        } catch(erro){
+            console.log(erro);
+            mensagem.textContent="Erro ao conectar  com o servidor!"
+                //aparece no paragrafo para o usuário
         }
     })
 }
