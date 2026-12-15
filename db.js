@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-const mysql = require("mysq12/promise");
-=======
-const mysql =require("mysql2/promise");
->>>>>>> 5afaaf58d1bd005b24cd0cfa0279b02532d0639b
+const mysql = require("mysql2/promise");
 require("dotenv").config();
 
 const db = mysql.createPool({
