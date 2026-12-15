@@ -7,7 +7,7 @@ const API_URL = "http://localhost:3000"
 //use o lind do render para produção / quandop publicar o site
 
 if(formCadastro){
-    formCadastro.addEventListener("submit", function(evento){
+    formCadastro.addEventListener("submit", async function(evento){
         evento.preventDefault() //evita que o form atualize a página
 
         const nome = document.getElementById("nomeCadastro").value;
@@ -29,18 +29,18 @@ if(formCadastro){
             mensagem.textContent = "As senhas não são iguais"
             return
         }
-    })
+    
 
     try{
         //Enviar os dados para o servidor
-        const resposta = fetch(`${API_URL}/cadastro`, {
+        const resposta = await fetch(`${API_URL}/cadastro`, {
             method: "POST",
             headers: {"content-type":"aplication/json"},
             body: JSON.stringify({nome,email,senha})
         });
 
         // Lê A resposta como objeto JS
-        const dados = resposta.json();
+        const dados = await resposta.json();
 
         //Exibe mensagem de sucesso JS
         mensagem.textContent = dados.mensagem || dados.erro
@@ -52,7 +52,8 @@ if(formCadastro){
     }catch(erro){
         mensagem.textContent = erro
     }
-}
+
+ })
 
 const formLogin = document.getElementById("formLogin")
 
@@ -91,7 +92,7 @@ if(formLogin){
             
             // Login OK -> redireciona para página de cursos
             if(resposta.ok){
-                window.location.heref("../PAGES/cursos.html")
+                window.location.heref = "../PAGES/cursos.html";
             }
         } catch(erro){
             console.log(erro);
@@ -100,4 +101,4 @@ if(formLogin){
         }
     })
 }
-
+ }

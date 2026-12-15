@@ -28,17 +28,20 @@ try {
     });
 
     // Lê a resposta que o servidor enviou de volta
-    const dados = await resposta.text()
+    const dados = await resposta.json();
 
     //Mostra a resposta para o usuário
-    alert(dados)
+    alert(dados.mensagem || dados.erro);
 
     // Limpa os campos do form após o envio 
-    form.reset();
+    if(resposta.ok){
+        form.reset();
+    }
 
 }catch(error){
     // SE algo deu errado, retorna mensagem de erro
     console.log("Erro: ", erro);
+    alert("Erro ao conectar com o servidor!");
 }
 
 
