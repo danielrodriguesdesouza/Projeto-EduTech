@@ -140,6 +140,17 @@ nav a:hover {
     text-align: center;
 }
 
+.cursos {
+    padding: 30px 20px;
+    text-align: center;
+}
+.cursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    align-items: stretch;
+}
+
 .curso:hover {
     transform: translateY(-3px); /* Sobe um pouco */
     box-shadow: 0 6px 14px rgba(0,0,0,0.12); /* Projeção de sombra*/
@@ -204,4 +215,35 @@ button{
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba rgba(0, 0, 0, 0.178);
     gap: 10px;
+}
+
+@media (max-width: 768px){
+    header {
+        flex-direction: column;
+        align-items: center;
+    }
+    .menu {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    .menu a { display: block; }
+    .curso {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 8px;
+    }
+    .detalhe-card {
+        margin: 0 15px;
+        padding: 15px;
+    }
+    .detalhe-imagem { max-width: 100%; }
+    
+    .infoBox {
+        max-width: 100%;
+        height: auto;
+        box-sizing: border-box;
+    }
 }

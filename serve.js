@@ -5,7 +5,7 @@ const express = require("express");
 const cors = require("cors");
 
 //3- Importa a conexão com o banco de dados
-const db = require("../db.js");
+const db = require("db.js");
 
 //4- Importar o session que permite gerenciar sessôes de usuário
 const session = require("express-session");
@@ -65,9 +65,71 @@ app.post("/cadastro",async (req,res) => {
     }
 })
 
-app.post("/login",(req,res) => {
+//define a rota POST "/login"
+//aponta para login.html
+app.post("/login",async (req,res) => {
+    try{
+        const email = req.body.email
+        const senha = req.body.senha
 
+        if(!email || !senha){
+            return res.status(400)
+                .json({mensagem: "Preencha todos os campos"})
+        }
+
+        // Verifica se existe uma sessão ativa
+        app.get("/me", (req,res) => {
+            if(!req.session.usuario){
+                return res.status(401).json({logado: false});
+            }
+            res.json({
+                logado: true,
+                usuario: req.session.usuario
+            });
+        });
+
+        //cria um array[rows] e guardo dentro do select  
+         const[rows] = [] 
+         await db.execute("SELECT id ,nome,email,senha FROM tb_usuarios WHERE email=")
+
+        //Busca se o email existe no banco e retorna o ID
+        if(rows.lenght == 0){
+            //retorna 401 se não achar usuário com esse email
+            return res.status(401).json({erro: "Usuário não encontrado"});
+        };
+
+        const usuario = rows[0]
+        //pega o primeiro(e único) resultado da consulta SQL
+
+        //descriptografar a senha e guarda dentro dentro de uma variável
+        const SenhaCorreta = await bcrypt.compare(senha,usuario.senha)
+
+        //compara a senha digitada no form com a senha salva nop banco {true/false}
+        if(!senhaCorreta){
+            //senha hash for diferente da senha digitada = false
+            return res.status(401).json({erro: "Senha inválida!"})
+        }
+
+        req.session.usuario = {
+        //Cria a sessão do servidor com os dados do usuario
+        id: usuario.id,  //ID interno do usuário
+        nome: usuario.nome,  // nome para exibir na interface 
+        email: usuario.email   //email para referencia futura
+        }
+        res.status(200).json({mensagem: "Login realizado com sucesso!"})
+        // status 200 -> sucesso!
+    }catch(erro){
+        console.error(erro); //aparece no terminal
+        res.status(500).json({erro: "Erro ao fazer login"})
+    }
 })
+
+app.post("/logout", (req,res) => {
+    req.session.destroy(() => {
+        res.clearCookie("edutech.sid");
+        res.json({mensagem: "Logout realizado"});
+    });
+});
 // Inicia o servidor na porta 3000 Depois disso,o servidor "ouvindo" por novas mensagens
 app.listen(3000, ()=>{
     console.log("Servidor rodando em http://localhost:3000");

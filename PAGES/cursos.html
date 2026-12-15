@@ -9,6 +9,24 @@
     </head>
 
     <body> <!-- CORPO DO SITE - CONTEÚDO VISÍVEL PARA TODOS-->
+            <script>
+            // Pergunta ao servidor se tem alguém logado
+            fetch("http://localhost:3000/me", {
+                credentials: "include" // Envia o cookie de sessão
+            })
+            .then(resposta => {
+                if(!resposta.ok){
+                    alert("Você precisa fazer o login para acessar os cursos!");
+                    window.location.href = "login.html";
+                }
+            })
+            .catch(erro => {
+                console.error(erro);
+                alert("Erro ao conectar com o servidor!");
+                window.location.href = "login.html";
+            });
+            </script>
+        
         <header> <!-- CABEÇALHO DO CORPO DO SITE -->
                 <div>
                     <a href="../index.html" class="logo">Edu<span>Tech</span></a>
@@ -18,6 +36,7 @@
                     <a href="sobre.html">Sobre</a>
                     <a href="cursos.html"class="ativo">Cursos</a>
                     <a href="contato.html">Contato</a>
+                    <button id="btnLogout" type="button">Sair</button>
                 </nav>
          
         </header>

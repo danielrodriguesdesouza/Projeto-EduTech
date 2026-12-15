@@ -1,4 +1,4 @@
-const mysql =require("mysq12/promise");
+const mysql = require("mysq12/promise");
 require("dotenv").config();
 
 const db = mysql.createPoll({
